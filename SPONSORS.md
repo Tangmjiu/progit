@@ -1,43 +1,45 @@
-# 支持 ProGit · Sponsor
+# Sponsor ProGit
 
-ProGit 是一个由爱发电的开源项目，以 **AGPL-3.0** 协议免费提供。如果它帮你省下了每天翻目录、切项目的时间，欢迎请作者喝杯咖啡 ☕ —— 你的支持是持续维护的最大动力。
+**Read this in other languages: [English](SPONSORS.md) · [简体中文](SPONSORS.zh-CN.md)**
 
-> 捐赠完全自愿，**不构成任何形式的商业授权或技术支持承诺**。ProGit 会一直免费开源。
+ProGit is a labor of love, free under the **AGPL-3.0** license. If it saves you time digging through directories and switching projects every day, consider buying the author a coffee ☕ — your support is the biggest motivation to keep maintaining it.
 
-## 赞助方式
+> Donations are entirely voluntary and **do not constitute any commercial license or support commitment**. ProGit will always stay free and open source.
 
-### 微信 / 支付宝（推荐国内用户）
+## How to sponsor
+
+### WeChat / Alipay (recommended for users in China)
 
 <table>
   <tr>
     <td align="center">
-      <img src="assets/wechat-qr.png" alt="微信收款码" width="240" /><br/>
-      <b>微信</b>
+      <img src="assets/wechat-qr.png" alt="WeChat Pay QR" width="240" /><br/>
+      <b>WeChat Pay</b>
     </td>
     <td align="center">
-      <img src="assets/alipay-qr.jpg" alt="支付宝收款码" width="240" /><br/>
-      <b>支付宝</b>
+      <img src="assets/alipay-qr.jpg" alt="Alipay QR" width="240" /><br/>
+      <b>Alipay</b>
     </td>
   </tr>
 </table>
 
-> 扫码时请再核对一下 App 图标，确保左边是微信、右边是支付宝。
+> Double-check the app icon when scanning: left is WeChat, right is Alipay.
 
-### GitHub Sponsors / 其他
+### GitHub Sponsors / other
 
-- **GitHub Sponsors**：（待开通，见仓库右上角 ❤️ Sponsor 按钮）
-- **Star & 分享**：如果不方便打赏，点个 ⭐ 或把 ProGit 分享给同事，也是极大的鼓励。
+- **GitHub Sponsors**: (coming soon — look for the ❤️ Sponsor button at the top of the repo)
+- **Star & share**: if a donation isn't convenient, a ⭐ or sharing ProGit with a colleague means a lot too.
 
-## 赞助会用在哪
+## Where it goes
 
-- 持续维护与 bug 修复
-- 新功能开发（仓库分组整理、更多 AI 助手适配等）
-- 文档与多语言完善
+- Ongoing maintenance and bug fixes
+- New features (repo grouping/organizing, more AI assistant integrations, etc.)
+- Documentation and further localization
 
-## 鸣谢
+## Acknowledgments
 
-所有赞助者都会被记录在此（除非你希望匿名）。感谢每一位支持者 🙏
+All sponsors will be recorded here (unless you prefer to stay anonymous). Thank you to every supporter 🙏
 
-<!-- 赞助者名单（人工维护）：
-- @someone —— ￥xx
+<!-- Sponsor list (maintained by hand):
+- @someone — $xx
 -->

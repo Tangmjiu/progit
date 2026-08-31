@@ -1,31 +1,33 @@
-# 贡献者行为准则 · Code of Conduct
+# Code of Conduct
 
-## 我们的承诺
+**Read this in other languages: [English](CODE_OF_CONDUCT.md) · [简体中文](CODE_OF_CONDUCT.zh-CN.md)**
 
-为了营造开放、友善的社区环境，我们承诺让每一位参与者都免受骚扰，无论其年龄、体型、身心障碍、族裔、性别认同与表达、经验水平、国籍、外貌、种族、宗教或性取向。
+## Our pledge
 
-## 行为规范
+To foster an open and welcoming community, we pledge to make participation a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual orientation.
 
-**鼓励的行为：**
+## Standards
 
-- 使用友善、包容的语言
-- 尊重不同的观点与经验
-- 优雅地接受建设性批评
-- 以社区利益为重
-- 对其他成员保持同理心
+**Encouraged behavior:**
 
-**不可接受的行为：**
+- Using welcoming and inclusive language
+- Respecting differing viewpoints and experiences
+- Gracefully accepting constructive criticism
+- Focusing on what is best for the community
+- Showing empathy toward other members
 
-- 使用性化的语言或图像，以及不受欢迎的性关注
-- 挑衅、侮辱、贬损性评论，人身或政治攻击
-- 公开或私下的骚扰
-- 未经许可发布他人隐私信息
-- 其他在专业场合被普遍认为不当的行为
+**Unacceptable behavior:**
 
-## 执行
+- Sexualized language or imagery, and unwelcome sexual attention
+- Trolling, insulting or derogatory comments, personal or political attacks
+- Public or private harassment
+- Publishing others' private information without permission
+- Other conduct which could reasonably be considered inappropriate in a professional setting
 
-如遇违规行为，可通过 Issue 或私信联系维护者。维护者有权删除、编辑或拒绝不符合本准则的评论、提交、代码、Issue 及其他贡献，并可对严重或重复违规者采取临时或永久封禁。
+## Enforcement
 
-## 归属
+Report violations via an issue or a private message to the maintainers. Maintainers have the right to remove, edit, or reject comments, commits, code, issues, and other contributions that do not align with this Code of Conduct, and may temporarily or permanently ban any contributor for serious or repeated violations.
 
-本准则改编自 [Contributor Covenant](https://www.contributor-covenant.org) v2.1。
+## Attribution
+
+This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org) v2.1.

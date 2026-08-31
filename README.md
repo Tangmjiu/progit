@@ -1,108 +1,110 @@
 # ProGit
 
-> **在终端里秒切本地任意 Git 仓库，并一键在项目目录拉起 AI 编程助手。**
-> 一个 Go 单二进制，扫全盘、发现所有仓库、回车即 `cd`；同屏管理 Claude Code / Codex / DeepSeek Harness。
+**Read this in other languages: [English](README.md) · [简体中文](README.zh-CN.md)**
+
+> **Jump into any local Git repo from your terminal, and spin up your AI coding assistant right there in the project directory.**
+> A single Go binary: scans your whole drive, discovers every repo, `cd`s in on Enter, and manages Claude Code / Codex / DeepSeek Harness in the same panel.
 
 ![License](https://img.shields.io/badge/license-AGPL--3.0-38BDF8)
 ![Go](https://img.shields.io/badge/go-1.22%2B-00ADD8)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-555)
-![i18n](https://img.shields.io/badge/i18n-zh%20%7C%20en-38BDF8)
+![i18n](https://img.shields.io/badge/i18n-en%20%7C%20zh-38BDF8)
 ![Deps](https://img.shields.io/badge/runtime%20deps-0-22C55E)
 
 <p align="center">
-  <img src="docs/projects.png" alt="ProGit 项目面板" width="820" />
+  <img src="docs/projects.png" alt="ProGit project panel" width="820" />
 </p>
 <p align="center">
-  <img src="docs/onboard.png" alt="ProGit 首次运行引导" width="405" />
-  <img src="docs/ai.png" alt="ProGit AI 控制台" width="405" />
+  <img src="docs/onboard.png" alt="ProGit first-run onboarding" width="405" />
+  <img src="docs/ai.png" alt="ProGit AI console" width="405" />
 </p>
 
-<!-- 想要更生动的展示，可录一段 30s 的 asciinema / GIF 放 docs/demo.gif：
-     启动动画 → 全盘发现仓库 → 搜索 → 回车 cd → 切到 AI 控制台启动助手。 -->
+<!-- Want a livelier demo? Record a 30s asciinema / GIF into docs/demo.gif:
+     boot animation -> whole-drive discovery -> search -> Enter to cd -> switch to the AI console. -->
 
-## 这是什么
+## What is it
 
-在多仓库、多盘符的机器上，"找到那个项目并 cd 进去"是每天重复几十遍的动作。ProGit 把它压成三步：**开 → 选 → 回车**。
+On a machine with many repos across many drives, "find that project and cd into it" is something you do dozens of times a day. ProGit collapses it into three steps: **open -> select -> Enter**.
 
-- **不用记路径**：真·递归扫描整个盘，仓库放哪都能被发现（不是预设几个目录）。
-- **回车即到位**：选中项目回车，父 shell 直接 `cd` 过去（靠一层自动安装的 shell wrapper）。
-- **AI 助手同屏**：自动探测 Claude Code / Codex / DeepSeek Harness 的版本与模型，一键在当前项目目录启动。
-- **零负担**：单个二进制，无运行时依赖，Windows / Linux 原生，中英双语，首次运行有引导。
+- **No paths to remember** — a real recursive scan of the entire drive; repos are found no matter where they live (not a handful of preset folders).
+- **Enter drops you in** — select a project, hit Enter, and your parent shell `cd`s straight there (via a tiny auto-installed shell wrapper).
+- **AI assistants on the same screen** — auto-detects the version and model of Claude Code / Codex / DeepSeek Harness, and launches them in the current project directory with one key.
+- **Zero baggage** — one binary, no runtime deps, native on Windows / Linux, bilingual (English / 简体中文), with a first-run onboarding.
 
-## 快速开始
+## Quick start
 
-下载对应平台的二进制（[Releases](https://github.com/Tangmjiu/progit/releases)），三步跑起来：
+Download the binary for your platform ([Releases](https://github.com/Tangmjiu/progit/releases)) and get running in three steps:
 
 ```bash
 # Linux / macOS
-chmod +x progit && ./progit install     # 装进 PATH + 配好 shell wrapper
-exec $SHELL                              # 重载 shell
-progit                                   # 开！首次运行有引导
+chmod +x progit && ./progit install     # install into PATH + set up the shell wrapper
+exec $SHELL                              # reload the shell
+progit                                   # go! first run shows the onboarding
 ```
 
 ```powershell
 # Windows (PowerShell)
-.\progit.exe install                    # 装进 PATH + 写入 $PROFILE
-# 重开一个终端窗口
+.\progit.exe install                    # install into PATH + write to $PROFILE
+# open a new terminal window
 progit
 ```
 
-> 没有二进制？`git clone` 后 `make build` 即可，见[从源码构建](#从源码构建需-go-122)。
+> No binary? `git clone` then `make build`, see [Build from source](#build-from-source-go-122).
 
-## 功能
+## Features
 
-**项目面板**
+**Project panel**
 
-- 并发深度递归扫描 Git 仓库：默认扫当前所在盘符（Windows）/ 当前目录（Linux），仓库放哪都能发现；靠剪枝跳过 `node_modules`、缓存与系统目录，整盘扫描通常也仅需一两秒。
-- 表格展示：项目名、相对路径、当前分支、未提交文件数（脏黄净绿）、最后修改时间。
-- 回车把选中项目的绝对路径打印到 stdout，配合 shell 函数实现 `cd`。
-- `o` 打开编辑器，`g` 浏览器打开远程仓库（SSH 地址自动转 HTTPS），`/` 搜索，`d` 删除，`r` 刷新。
+- Concurrent, deep recursive scan for Git repos: by default scans the current drive (Windows) / current directory (Linux); repos are found wherever they are. Pruning skips `node_modules`, caches, and system directories, so a whole-drive scan usually takes just a second or two.
+- Table view: project name, relative path, current branch, uncommitted file count (dirty = amber, clean = green), last modified time.
+- Enter prints the selected project's absolute path to stdout; a shell function turns that into a `cd`.
+- `o` open in editor, `g` open the remote in a browser (SSH URLs are auto-converted to HTTPS), `/` search, `d` delete, `r` refresh.
 
-**AI 控制台**
+**AI console**
 
-- 检测 Claude Code / Codex / DeepSeek Harness 的安装状态、版本、当前模型。
-- `s` 在当前项目目录启动助手，`w` 打开 Harness Web UI，`c` 一次性对话（`claude -p` / `codex -p`）。
-- Harness 版本 ≥ rc.8 时，额外列出子代理 Bundle（`dsh-subagent-codex`、`dsh-subagent-claude`）与 `dsh-bridges` 桥接状态，`i` 安装桥接插件，`j` 查看任务队列。
+- Detects install status, version, and current model of Claude Code / Codex / DeepSeek Harness.
+- `s` launch the assistant in the current project directory, `w` open the Harness Web UI, `c` one-shot chat (`claude -p` / `codex -p`).
+- When Harness >= rc.8, additionally lists subagent bundles (`dsh-subagent-codex`, `dsh-subagent-claude`) and `dsh-bridges` status; `i` installs the bridge plugin, `j` shows the job queue.
 
-## 安装
+## Install
 
-从 [Releases](https://github.com/Tangmjiu/progit/releases) 下载对应平台的单个二进制，然后运行 `install` 子命令 —— 它会把自己拷进 PATH 并注入 shell wrapper，一步到位：
+Download the single binary for your platform from [Releases](https://github.com/Tangmjiu/progit/releases), then run the `install` subcommand — it copies itself into PATH and injects the shell wrapper in one shot:
 
 **Linux**
 
 ```bash
 chmod +x progit
-./progit install       # 拷到 ~/.local/bin 并写入 ~/.bashrc / ~/.zshrc
+./progit install       # copies to ~/.local/bin and writes ~/.bashrc / ~/.zshrc
 ```
 
-**Windows（PowerShell）**
+**Windows (PowerShell)**
 
 ```powershell
-.\progit.exe install   # 拷到 %USERPROFILE%\bin 并写入 PowerShell $PROFILE
+.\progit.exe install   # copies to %USERPROFILE%\bin and writes the PowerShell $PROFILE
 ```
 
-重开终端后直接输入 `progit` 即可。卸载：`progit uninstall`。
+Reopen your terminal and just type `progit`. Uninstall: `progit uninstall`.
 
-> `install` 做了两件事：① 复制二进制到用户级 bin 目录；② 在 shell 配置里注入一个 `progit` 包装函数。包装函数是必需的 —— TUI 进程无法改变父 shell 的目录，回车时它只把选中项目的绝对路径打印到 stdout，由包装函数接收后执行 `cd`。重复运行 `install` 不会重复写入。
+> `install` does two things: (1) copy the binary into a user-level bin directory; (2) inject a `progit` wrapper function into your shell config. The wrapper is required — a TUI process cannot change its parent shell's directory, so on Enter it only prints the selected project's absolute path to stdout, and the wrapper receives it and runs `cd`. Running `install` again does not duplicate the block.
 
-### 从源码构建（需 Go 1.22+）
+### Build from source (Go 1.22+)
 
 ```bash
 git clone https://github.com/Tangmjiu/progit.git
 cd progit
-make build            # 当前平台
-make build-windows    # 交叉编译 -> progit.exe
-make build-linux      # 交叉编译 -> progit
-./progit install      # 同上，自安装
+make build            # current platform
+make build-windows    # cross-compile -> progit.exe
+make build-linux      # cross-compile -> progit
+./progit install      # self-install, as above
 ```
 
-macOS 上同样可以 `go build` 运行，只是未做针对性适配。
+It also runs fine via `go build` on macOS, just without platform-specific tuning.
 
-### 手动加 wrapper（可选）
+### Add the wrapper manually (optional)
 
-若不想用 `install` 自动注入，可手动把包装函数加进 shell 配置：
+If you'd rather not use `install` to auto-inject, add the wrapper function to your shell config by hand:
 
-bash / zsh（`~/.bashrc` 或 `~/.zshrc`）：
+bash / zsh (`~/.bashrc` or `~/.zshrc`):
 
 ```bash
 progit() {
@@ -114,7 +116,7 @@ progit() {
 }
 ```
 
-PowerShell（`$PROFILE`）：
+PowerShell (`$PROFILE`):
 
 ```powershell
 function progit {
@@ -126,43 +128,43 @@ function progit {
 }
 ```
 
-`command` 前缀 / `-CommandType Application` 会跳过同名函数直接调可执行文件，因此不会递归。
+The `command` prefix / `-CommandType Application` skips the same-named function and calls the executable directly, so there's no recursion.
 
-## 首次运行
+## First run
 
-第一次启动会播放一段开机动画（logo 逐列点亮 + 仿终端 boot 日志），随后进入引导界面：选择界面语言（English / 简体中文），并展示扫描目录、编辑器、Harness 地址与配置文件路径。`↑↓` 切换语言、`Enter` 确认后写入配置并进入主界面（动画播放中按任意键可跳过）。
+The first launch plays a boot animation (the logo lights up column by column plus a faux terminal boot log), then enters onboarding: pick the interface language (English / 简体中文) and review the scan directories, editor, Harness URL, and config file path. `↑↓` switches language, `Enter` confirms — it writes the config and enters the main UI (press any key to skip the animation).
 
-是否需要引导由配置里的 `lang` 字段决定：只要没写入过 `lang`（首次运行，或从旧版本升级、配置里没有该字段），就会触发引导；引导完成写入 `lang` 后不再触发。
+Whether onboarding runs is decided by the `lang` field in the config: as long as `lang` was never written (first run, or an upgrade from an older version whose config lacks the field), onboarding triggers; once `lang` is written it won't trigger again.
 
-想重新看引导 / 重新选语言，随时运行：
+To replay onboarding / re-pick the language, run any time:
 
 ```bash
 progit onboard
 ```
 
-## 配置
+## Configuration
 
-引导完成后在 `~/.progit.yaml` 生成配置：
+After onboarding, config is generated at `~/.progit.yaml`:
 
 ```yaml
-lang: "zh"          # 界面语言：zh 或 en（引导写入，可手动改）
-scan_dirs: []       # 扫描根目录；留空 = 自动（见下）。填了则只扫这些目录
-max_depth: 0        # 递归深度上限；0 = 内置默认（足以覆盖整盘）
-editor: ""          # 留空则自动检测：code / vim / notepad
+lang: "en"          # interface language: en or zh (written by onboarding, editable)
+scan_dirs: []       # scan roots; empty = auto (see below). If set, only these are scanned
+max_depth: 0        # recursion depth cap; 0 = built-in default (enough to cover a full drive)
+editor: ""          # empty = auto-detect: code / vim / notepad
 ai:
-  claude_path: ""    # 留空则自动检测（claude 命令或 npm 全局包）
+  claude_path: ""    # empty = auto-detect (claude command or npm global package)
   codex_path: ""
   harness_url: "http://127.0.0.1:3080"
 ```
 
-### 扫描范围
+### Scan scope
 
-ProGit 会**真正递归扫描**目录树找出所有 Git 仓库，而不是只看几个预设目录。`scan_dirs` 留空时的默认范围取决于你在哪儿启动：
+ProGit does a **true recursive scan** of the directory tree to find all Git repos, rather than looking only at a few preset folders. When `scan_dirs` is empty, the default scope depends on where you launch it:
 
-- **Windows**：扫描**当前工作目录所在盘符的整个盘**。在 `D:\Sourse\x` 下运行 `progit`，就扫整个 `D:`；想扫 E 盘就切到 E 盘任意目录再运行。盘符从当前目录动态取，不写死。
-- **Linux**：扫描**当前工作目录**及其子树。
+- **Windows**: scans the **entire drive of the current working directory**. Run `progit` under `D:\Sourse\x` and it scans all of `D:`; to scan the E: drive, cd into any directory on E: and run it there. The drive letter is taken dynamically from the current directory — never hardcoded.
+- **Linux**: scans the **current working directory** and its subtree.
 
-想固定扫某几个目录（而非跟随启动位置），在 `scan_dirs` 里显式写路径即可，支持 `~` 展开：
+To scan a fixed set of directories (instead of following the launch location), list paths explicitly in `scan_dirs` — `~` expansion is supported:
 
 ```yaml
 scan_dirs:
@@ -171,58 +173,58 @@ scan_dirs:
   - /srv/git
 ```
 
-扫描靠一套剪枝规则跳过 `node_modules`、构建产物、缓存、虚拟环境以及 Windows 系统目录（`Windows`/`Program Files`/`AppData` 等），并对目录遍历并发化，所以整盘扫描通常也只需一两秒。
+Scanning uses a pruning ruleset to skip `node_modules`, build artifacts, caches, virtualenvs, and Windows system directories (`Windows` / `Program Files` / `AppData` etc.), and parallelizes directory traversal — so even a full-drive scan usually takes just a second or two.
 
-改 `lang` 字段即可切换语言；删除整个配置文件（或 `progit onboard`）可重新触发引导界面。
+Change the `lang` field to switch language; delete the whole config file (or run `progit onboard`) to trigger onboarding again.
 
-## 快捷键
+## Keybindings
 
-项目面板：
+Project panel:
 
-| 按键 | 功能 |
+| Key | Action |
 | :-- | :-- |
-| `↑ ↓` / `j k` | 选择项目 |
-| `Enter` | 打印路径并退出（配合 wrapper 实现 cd） |
-| `o` | 用编辑器打开 |
-| `g` | 浏览器打开远程仓库 |
-| `/` | 搜索 |
-| `d` | 删除文件夹（二次确认） |
-| `r` | 重新扫描 |
-| `Tab` / `1` `2` | 切换面板 |
-| `q` / `Ctrl+C` | 退出 |
+| `↑ ↓` / `j k` | select project |
+| `Enter` | print path and exit (wrapper turns it into cd) |
+| `o` | open in editor |
+| `g` | open remote in browser |
+| `/` | search |
+| `d` | delete folder (with confirmation) |
+| `r` | rescan |
+| `Tab` / `1` `2` | switch panel |
+| `q` / `Ctrl+C` | quit |
 
-AI 控制台：
+AI console:
 
-| 按键 | 功能 |
+| Key | Action |
 | :-- | :-- |
-| `↑ ↓` | 选择助手 |
-| `s` | 在当前项目目录启动助手 |
-| `w` | 打开 Harness Web UI |
-| `c` | 一次性对话 |
-| `m` | 模型切换提示 |
-| `i` | 安装桥接插件 |
-| `j` | 查看 Harness 任务队列 |
+| `↑ ↓` | select assistant |
+| `s` | launch assistant in current project directory |
+| `w` | open Harness Web UI |
+| `c` | one-shot chat |
+| `m` | model-switch hint |
+| `i` | install bridge plugin |
+| `j` | view Harness job queue |
 
-## 参与贡献
+## Contributing
 
-欢迎任何形式的参与 —— 报告 bug、改进文档、翻译、写代码。请先读 [CONTRIBUTING.md](CONTRIBUTING.md) 与[行为准则](CODE_OF_CONDUCT.md)。快速自检：
+All kinds of contributions are welcome — bug reports, doc improvements, translations, code. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first. Quick self-check:
 
 ```bash
 make fmt && make vet && make test
 ```
 
-新人建议从带 `good first issue` 标签的 Issue 入手。项目结构、跨平台约束、提交规范等细节都在 [CONTRIBUTING.md](CONTRIBUTING.md)。
+New contributors: start from issues labeled `good first issue`. Project layout, cross-platform constraints, and commit conventions are all in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 赞助
+## Sponsor
 
-ProGit 免费开源（AGPL-3.0）。如果它帮到了你，欢迎[请作者喝杯咖啡](SPONSORS.md) ☕ —— 支持微信 / 支付宝。点个 ⭐ 或分享出去同样是极大的鼓励。
+ProGit is free and open source (AGPL-3.0). If it helps you, consider [buying the author a coffee](SPONSORS.md) ☕ — WeChat / Alipay supported. A ⭐ or a share is equally appreciated.
 
-## 许可证
+## License
 
 [GNU AGPL-3.0](LICENSE) © 2026 ProGit contributors
 
-AGPL-3.0 是 copyleft 协议：任何分发或**通过网络提供服务**的衍生作品，都必须以同样的 AGPL-3.0 协议向用户公开完整源代码。
+AGPL-3.0 is a copyleft license: any distributed derivative — or one **offered as a network service** — must make its complete source available to users under the same AGPL-3.0 terms.
 
 ---
 
-<sub>品牌名写作 <b>ProGit</b>，命令与二进制为 <code>progit</code>（全小写，命令行工具惯例）。Made with Go, Bubble Tea &amp; Lip Gloss.</sub>
+<sub>Brand name is written <b>ProGit</b>; the command and binary are <code>progit</code> (all lowercase, per CLI convention). Made with Go, Bubble Tea &amp; Lip Gloss.</sub>
