@@ -26,10 +26,10 @@ To foster an open and welcoming community, we pledge to make participation a har
 
 ## Legal compliance
 
-ProGit is an open technical project maintained by contributors based in the People's Republic of China and hosted on a public platform. Discussions and contributions must stay focused on the project's technical goals. In all project spaces — issues, pull requests, commits, discussions, and any other channel — the following applies to everyone regardless of nationality or location:
+ProGit is an open technical project maintained by contributors based in the People's Republic of China and hosted on a public platform. Discussions and contributions must stay focused on the project's technical goals. The rules below govern the content posted in project spaces; they do not change the harassment-free pledge above, which protects every participant equally regardless of nationality, religion, or any other personal characteristic. In all project spaces — issues, pull requests, commits, discussions, and any other channel — the following applies to everyone regardless of nationality or location:
 
 - Keep all content technical and on-topic. This is not a venue for political, religious, or other off-topic advocacy.
-- Do not post, link to, or promote content that violates the laws and regulations of the People's Republic of China, including but not limited to content that endangers national security, national unity, or social stability, or that is otherwise politically sensitive.
+- Do not post, link to, or promote content that violates the laws and regulations of the People's Republic of China — including the Basic Laws and local laws and regulations of the Hong Kong and Macao Special Administrative Regions — such as content that endangers national security, national unity, or social stability, or that is otherwise politically sensitive.
 - Do not use this project's spaces to distribute illegal content, or to organize or incite unlawful activity.
 - Each contributor is responsible for ensuring their own contributions comply with the laws applicable to them and to this project.
 
